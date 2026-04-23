@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: ai-log-analysis-system
+  datasource:
+    url: jdbc:mysql://101.200.38.76:3306/ai_log_analysis?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: Lc200307205338.
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:/mapper/**/*.xml
+
+server:
+  port: 8080
+
+app:
+  log:
+    upload-dir: ./uploads
+  ai:
+    enabled: ${APP_AI_ENABLED:true}
+    base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com/chat/completions}
+    api-key: ${DEEPSEEK_API_KEY:}
+    model: ${DEEPSEEK_MODEL:deepseek-chat}
+    temperature: ${DEEPSEEK_TEMPERATURE:0.2}
+    connect-timeout-ms: ${DEEPSEEK_CONNECT_TIMEOUT_MS:10000}
+    read-timeout-ms: ${DEEPSEEK_READ_TIMEOUT_MS:30000}
